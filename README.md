@@ -49,12 +49,13 @@ requirements and install steps are in its own README.
 The tools are for authorized security research in your own isolated lab. Use
 them only on hosts and virtual machines that you own or are allowed to test.
 
-## Licenses
+## Related projects
 
-Every tool keeps its own license, listed in the table above and in the
-LICENSE file of its repository. This repository's own files are under the MIT
-license. See [LICENSE](LICENSE).
+The author's blog: [y637f9qq2x.com](https://y637f9qq2x.com).
 
+## Credits and license
+
+Written by Kazuma Matsumoto ([y637F9QQ2x](https://github.com/y637F9QQ2x)).
 Two tools are modified versions of other projects: binja-agent-mcp of
 [Binary Ninja MCP](https://github.com/fosdickio/binary_ninja_mcp) by fosdickio
 and CX330Blake, and windbg-hyperv-mcp of
@@ -64,11 +65,10 @@ memoryforensics1. winremote-session-ext extends
 winremote contributors, and contains no upstream files. Each tool's README
 gives the full credits.
 
-Binary Ninja is a trademark of Vector 35 Inc. Windows, Hyper-V and WinDbg are
-trademarks of Microsoft. This repository is not affiliated with or endorsed
-by Vector 35, Microsoft or the upstream authors.
+License: MIT, Copyright (c) 2026 Kazuma Matsumoto, for this repository's own
+files. See [LICENSE](LICENSE). Every tool keeps its own license, listed in the
+table above and in the LICENSE file of its repository.
 
-## Author
-
-Kazuma Matsumoto ([y637F9QQ2x](https://github.com/y637F9QQ2x)).
-Blog: [y637f9qq2x.com](https://y637f9qq2x.com).
+This repository is not affiliated with or endorsed by Vector 35, Microsoft or
+the upstream authors. Binary Ninja is a trademark of Vector 35 Inc. Windows,
+Hyper-V and WinDbg are trademarks of Microsoft.
