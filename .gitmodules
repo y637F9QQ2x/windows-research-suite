@@ -13,3 +13,6 @@
 [submodule "winremote-session-ext"]
 	path = winremote-session-ext
 	url = https://github.com/y637F9QQ2x/winremote-session-ext.git
+[submodule "ntscope-mcp"]
+	path = ntscope-mcp
+	url = https://github.com/y637F9QQ2x/ntscope-mcp.git

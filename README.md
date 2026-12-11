@@ -13,6 +13,7 @@ collects them as git submodules, so that one clone gets all of them.
 | [hyperv-lpe-lab](https://github.com/y637F9QQ2x/hyperv-lpe-lab) | PowerShell scripts for a headless Hyper-V lab in which a Windows local privilege escalation is shown from a standard-user SSH session in the guest. | MIT |
 | [win-agent-probes](https://github.com/y637F9QQ2x/win-agent-probes) | Command-line PowerShell probes for Windows security research. Each probe prints one JSON document. | MIT |
 | [winremote-session-ext](https://github.com/y637F9QQ2x/winremote-session-ext) | An extension for winremote-mcp, the MCP server that controls a Windows desktop. It adds four read-only tools that report the state of the Windows logon session the server runs in, and it restricts how the server's HTTP endpoint can be exposed. | MIT |
+| [ntscope-mcp](https://github.com/y637F9QQ2x/ntscope-mcp) | A read-only MCP server that reports the live NT state of one Windows guest: processes and their tokens, handle tables, object-manager directories, services, named pipes, ALPC ports, wait chains, memory maps, and AccessCheck results for other principals. The server runs on the host with the Python standard library only; a hash-verified collector runs in the guest over key-based SSH. | MIT |
 
 Each README lists the tool's requirements, its security and trust model, and
 its limitations. Read it before you install the tool.
@@ -26,6 +27,7 @@ its limitations. Read it before you install the tool.
 | let an agent debug that guest in kernel or user mode | hyperv-lpe-lab first, then windbg-hyperv-mcp (MCP, stdio) | Hyper-V host | the lab, the .NET 10 SDK, Debugging Tools for Windows, and KDNET in the guest for kernel debugging |
 | get ACL, service, Procmon, RPC or crash dump facts as JSON | win-agent-probes (command line) | a lab VM, or any Windows | Windows PowerShell 5.1 or PowerShell 7; nothing to install for the pure-PowerShell probes (AccessChk, Process Monitor and kd.exe add more) |
 | drive a Windows desktop with winremote-mcp and check its account and integrity level | winremote-session-ext (MCP, HTTP through an SSH tunnel) | the Windows desktop | Python 3.11.5 or later, winremote-mcp 0.4.24, an API key file |
+| let an agent read the live processes, tokens, handles, objects, pipes and ALPC ports of a guest, and check what another account could open, without changing anything | ntscope-mcp (MCP, stdio) | a Windows analysis host, with its collector in the research VM | a Windows x64 guest with CPython 3.12 for all users and key-only admin SSH, Python 3.10 or later on the host, an MCP client |
 
 This table only points you to a tool. The full requirements, the install
 steps and the trust model are in each tool's README.
