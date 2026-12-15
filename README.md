@@ -9,6 +9,7 @@ collects them as git submodules, so that one clone gets all of them.
 | Tool | What it does | License |
 |---|---|---|
 | [binja-agent-mcp](https://github.com/y637F9QQ2x/binja-agent-mcp) | An MCP (Model Context Protocol) server for Binary Ninja, built for LLM agents. It lets an MCP client find functions, read decompiled code, follow cross-references and calls, query data flow, and add names, types and comments. | GPL-3.0-or-later |
+| [bn-orchestrator-mcp](https://github.com/y637F9QQ2x/bn-orchestrator-mcp) | An MCP server that runs the pure-Python cores of 40 Binary Ninja plugins without Binary Ninja, so an agent can triage a binary from its bytes: PE headers, sections, imports and exports, Windows syscall and ordinal resolution, NT types, Go, Nim, Qt and protobuf metadata recovery, string and IOC extraction, and packer and anomaly checks. | MIT |
 | [windbg-hyperv-mcp](https://github.com/y637F9QQ2x/windbg-hyperv-mcp) | An MCP server for Windows kernel and user-mode debugging of one Hyper-V guest. It uses DbgEng over KDNET or a serial pipe, SSH and SCP into the guest, fixed host tasks for VM control, and optionally Frida, dbgsrv and TTD. | MIT |
 | [hyperv-lpe-lab](https://github.com/y637F9QQ2x/hyperv-lpe-lab) | PowerShell scripts for a headless Hyper-V lab in which a Windows local privilege escalation is shown from a standard-user SSH session in the guest. | MIT |
 | [win-agent-probes](https://github.com/y637F9QQ2x/win-agent-probes) | Command-line PowerShell probes for Windows security research. Each probe prints one JSON document. | MIT |
@@ -23,6 +24,7 @@ its limitations. Read it before you install the tool.
 | I want to | Start with | Runs on | You need |
 |---|---|---|---|
 | let an agent read, search and annotate a binary | binja-agent-mcp (MCP, stdio) | the analysis machine, next to Binary Ninja | a Binary Ninja edition with plugin access (not the free edition), Python 3.10 or later |
+| triage and parse a binary (PE and more) with an agent, without a Binary Ninja license | bn-orchestrator-mcp (MCP, stdio) | any machine with the file | Python 3.10 or later, an MCP client |
 | run a proof of concept from a standard-user SSH session in a Hyper-V guest, and fetch crash dumps, without MCP | hyperv-lpe-lab (PowerShell) | Hyper-V host and guest | Hyper-V, one elevated install, PowerShell 7.3 or later, a Windows guest with OpenSSH Server |
 | let an agent debug that guest in kernel or user mode | hyperv-lpe-lab first, then windbg-hyperv-mcp (MCP, stdio) | Hyper-V host | the lab, the .NET 10 SDK, Debugging Tools for Windows, and KDNET in the guest for kernel debugging |
 | get ACL, service, Procmon, RPC or crash dump facts as JSON | win-agent-probes (command line) | a lab VM, or any Windows | Windows PowerShell 5.1 or PowerShell 7; nothing to install for the pure-PowerShell probes (AccessChk, Process Monitor and kd.exe add more) |
@@ -35,6 +37,8 @@ steps and the trust model are in each tool's README.
 ## How they fit together
 
 binja-agent-mcp gives an agent access to the static analysis in Binary Ninja.
+bn-orchestrator-mcp runs those plugins' pure cores on their own, so an agent can
+parse and triage a binary from its bytes without a Binary Ninja license.
 windbg-hyperv-mcp gives it kernel and user-mode debugging of a Hyper-V guest.
 Its VM tools run the host tasks that hyperv-lpe-lab installs, and its guest
 tools use the lab's guest SSH setup. In that lab, a proof runs in the guest

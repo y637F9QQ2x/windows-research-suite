@@ -16,3 +16,6 @@
 [submodule "ntscope-mcp"]
 	path = ntscope-mcp
 	url = https://github.com/y637F9QQ2x/ntscope-mcp.git
+[submodule "bn-orchestrator-mcp"]
+	path = bn-orchestrator-mcp
+	url = https://github.com/y637F9QQ2x/bn-orchestrator-mcp.git
